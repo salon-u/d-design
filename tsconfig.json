@@ -1,0 +1,34 @@
+import { BRAND } from '../data/siteData';
+
+export function TermsPage() {
+  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+    <div><h2 className="font-display text-xl font-semibold text-charcoal mb-4">{title}</h2><div className="text-charcoal-light leading-[1.85] text-[15px] space-y-3">{children}</div></div>
+  );
+  const Li = ({ children }: { children: React.ReactNode }) => (
+    <li className="flex items-start gap-2.5"><span className="w-1.5 h-1.5 bg-gold rounded-full mt-2 shrink-0" /><span>{children}</span></li>
+  );
+
+  return (
+    <div>
+      <section className="relative pt-36 pb-24 bg-charcoal overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">Terms & Conditions</h1>
+          <p className="text-white/60 text-sm">Last updated: January 2025</p>
+        </div>
+      </section>
+      <section className="py-24 bg-off-white">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-10">
+          <Section title="Agreement to Terms"><p>By accessing {BRAND.name}'s website and services, you agree to be bound by these Terms and Conditions.</p></Section>
+          <Section title="Services"><p>{BRAND.name} provides interior design services including residential design, commercial design, renovation, modular kitchen design, furniture styling, and turnkey solutions.</p></Section>
+          <Section title="Project Engagement"><ul className="space-y-2"><Li>A detailed scope of work will be mutually agreed upon</Li><Li>Payment terms will be outlined in the project agreement</Li><Li>Timeline estimates may vary based on complexity</Li><Li>Modifications after approval may incur additional charges</Li></ul></Section>
+          <Section title="Payment Terms"><p>Payment is milestone-based: 30% advance, 30% at material procurement, 30% during execution, and 10% at handover.</p></Section>
+          <Section title="Intellectual Property"><p>All designs remain our IP until full payment. Upon completion and payment, design rights for the specific project transfer to the client.</p></Section>
+          <Section title="Warranty"><p>1-year warranty on workmanship and installed materials from handover. Does not cover normal wear and tear, misuse, or external damage.</p></Section>
+          <Section title="Cancellation Policy"><p>Design consultation fees are non-refundable. Ongoing project cancellation charges are based on work completed and materials procured.</p></Section>
+          <Section title="Contact"><p>Email: {BRAND.email}<br />Phone: {BRAND.phone}<br />Address: {BRAND.address}</p></Section>
+        </div>
+      </section>
+    </div>
+  );
+}
